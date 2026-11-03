@@ -38,7 +38,14 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:650;padding:0;mar
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px}.cgrid>div{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px 10px}.cgrid span{display:block;font-size:.8rem;float:none;font-weight:400}.cgrid strong{display:block;font-size:1.2rem}.cgrid small{display:block;font-size:.76rem;color:var(--mute)}
 .split{display:flex;align-items:center;gap:10px;margin:12px 0 4px}.split input{flex:1;min-width:0;accent-color:var(--main)}.split span{font-size:.85rem;white-space:nowrap}.split b{font-weight:500}.split em{font-style:normal;font-weight:700;background:var(--main);color:var(--on-main);border-radius:999px;padding:1px 9px;margin-left:4px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}@media(max-width:700px){.duo{grid-template-columns:1fr}}
-.cat{margin-top:12px;padding-top:8px;border-top:1px solid var(--line)}.catgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 24px}.cat.first{border-top:0;margin-top:0;padding-top:0}.cat h3{display:flex;justify-content:space-between;margin:0 0 6px;font-size:.82rem;font-weight:600;color:var(--mute)}
+.cat{margin-top:12px;padding-top:8px;border-top:1px solid var(--line)}.n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--main);color:var(--on-main);font-size:.8rem;font-weight:700;font-style:normal;margin-right:8px}
+#inputs fieldset{border-bottom:1px solid var(--line);padding-bottom:10px}#inputs legend{font-size:1rem}
+.eq{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.eq span{color:var(--mute);font-size:.85rem}.eq b{font-size:1.15rem}.eq .res{color:var(--main)}
+.hfields{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:12px}.hfields label{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--mute)}.hfields input{width:96px;padding:4px 6px;border:1px solid var(--line);border-radius:5px;font:inherit;text-align:right}
+.mini{padding:2px 8px;border:1px solid var(--line);background:var(--raised);border-radius:5px;font:inherit;font-size:.78rem;cursor:pointer;margin-left:4px}
+.fl{margin-bottom:10px}.fl>b{font-size:.82rem;color:var(--mute);font-weight:600}.bar2{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--line);margin:4px 0}.bar2 i{display:block;height:100%}
+.lg{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:.8rem}.lg span{display:inline-flex;align-items:center;gap:6px}.lg i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 24px}.cat.first{border-top:0;margin-top:0;padding-top:0}.cat h3{display:flex;justify-content:space-between;margin:0 0 6px;font-size:.82rem;font-weight:600;color:var(--mute)}
 .splitv{margin:4px 0 2px}.splitv .lbls{display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:2px}.splitv input{width:100%;accent-color:var(--main);margin:0}.splitv b{font-weight:500}.splitv em{font-style:normal;font-weight:700;background:var(--main);color:var(--on-main);border-radius:999px;padding:1px 9px;margin-left:4px}
 .names{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.names input{min-width:0;padding:4px 6px;border:1px solid var(--line);border-radius:5px;font:inherit}
 .pp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.pb{border:1px solid var(--line);border-radius:8px;padding:8px 10px}.pb h3{margin:0;font-size:.9rem}.pv{font-size:1.35rem;font-weight:700;color:var(--main)}.pv.ko{color:var(--ko)}.pb .bar{margin:8px 0}.pb .leg div{grid-template-columns:12px 1fr auto;font-size:.74rem}
@@ -67,11 +74,14 @@ svg text{font-size:11px;fill:var(--mute)}
 <div class="wrap" id="p1">
 <aside><div id="inputs"></div><button id="reset" type="button">Réinitialiser les valeurs</button></aside>
 <main>
-<section class="hero"><div class="mute">Capacité d'achat</div><div class="big" id="cap"></div><p id="verdict"></p><p class="mute" id="bind"></p></section>
-<section class="card"><h2>Capacité d'achat selon le taux</h2><div id="chart"><div id="tip"></div></div>
+<section class="hero"><div class="mute">Capacité d'achat (prix du bien, hors frais de notaire)</div><div class="big" id="cap"></div><p id="verdict"></p>
+<div class="hfields"><label>Frais de notaire <input id="n_notaire" type="number" step="0.1" min="0" aria-label="Frais de notaire en pourcentage"> %</label><label>Prix visé (facultatif) <input id="n_prix" type="number" step="5000" min="0" aria-label="Prix visé"> €</label></div>
+<div class="eq" id="eq"></div></section>
+<section class="card"><h2>Budget total : d'où vient l'argent, où il va</h2><div id="flow"></div></section>
+<section class="card"><h2>Capacité d'achat selon le TAEG</h2><div id="chart"><div id="tip"></div></div>
 <div class="legend"><span><b style="border-color:var(--main)"></b>Apport actuel</span><span><b style="border-color:var(--alt);border-top-style:dashed"></b>Apport ±50 000 €</span><span><b style="border-color:var(--target);border-top-style:dashed"></b>Prix visé</span></div></section>
 <section class="kpis" id="kpis"></section>
-<p class="note">Hypothèses : TAEG = taux nominal + assurance emprunteur (assurance calculée sur le capital initial) ; frais de garantie de 1,05 % financés dans le prêt ; mensualité maximale = taux d'endettement max × revenus nets avant impôts. Simulation indicative, pas une offre de prêt.</p>
+<p class="note">Calcul à l'envers : mensualité → emprunt maximal (taux nominal et assurance, frais de garantie de 1,05 % financés) → + apport = budget total → − frais de notaire = prix du bien. TAEG = taux nominal + assurance emprunteur (assurance calculée sur le capital initial). Simulation indicative, pas une offre de prêt.</p>
 </main>
 </div>
 <div class="wrap" id="p2" hidden>
@@ -88,19 +98,20 @@ svg text{font-size:11px;fill:var(--mute)}
 const $=id=>document.getElementById(id);
 const eur=v=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(v);
 const pct=v=>new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v)+' %';
-const D={prix:0,duree:25,nominal:4,assur:0.3,notaire:8,rev_brut:0,endet_max:35,ap:[]};
+const D={mens:0,prix:0,duree:25,nominal:4,assur:0.3,notaire:8,rev_brut:0,endet_max:35,ap:[]};
 const G=1.05; // frais de garantie financés (% du prêt)
 const S=structuredClone(D);
-let MENS=0,ASSM=0,INC=true;
+let MENS=0,ASSM=0,CAPP=0,INC=true;
 
 const pmtf=(r,n)=>r===0?1/n:(r/12)/(1-Math.pow(1+r/12,-n)); // mensualité par € emprunté, hors assurance
 const taeg=()=>S.nominal+S.assur;
 const nominalOf=x=>Math.max(0,x-S.assur)/100; // TAEG (%) -> taux nominal décimal
-function cap(nom,ap){
-  const N=Math.max(1,S.duree)*12,m=pmtf(nom,N)+S.assur/1200;
-  const mens=S.endet_max/100*S.rev_brut,need=mens/m/(1+G/100);
-  return {prix:(need+Math.max(0,ap))/(1+S.notaire/100)};
+const NN=()=>Math.max(1,S.duree)*12;
+function calc(nom,mens,ap,nt){ // mensualité -> emprunt -> budget -> prix du bien
+  const L=Math.max(0,mens)/(pmtf(nom,NN())+S.assur/1200),need=L/(1+G/100),apport=Math.max(0,ap),bud=need+apport,prix=bud/(1+nt/100);
+  return {L,need,apport,bud,prix,notaire:prix*nt/100,garantie:L-need};
 }
+const cap=(nom,ap)=>calc(nom,S.mens,ap,S.notaire);
 function maxRate(){ // TAEG max permettant d'acheter au prix visé
   const f=x=>cap(nominalOf(x),S.apport).prix;
   if(f(0.1)<S.prix)return null;if(f(15)>=S.prix)return 15;
@@ -111,24 +122,24 @@ const row=([id,l,u,a,b,s])=>`<div class="row"><label for="n_${id}">${l}</label><
 const fs=(g,rows,pre='')=>`<fieldset>${g?`<legend>${g}</legend>`:''}${pre}${rows.map(row).join('')}</fieldset>`;
 function build(){
   $('inputs').innerHTML=
-    fs('Projet',[['prix','Prix du bien','€',0,800000,5000],['duree','Durée','ans',10,30,1]])+
-    fs('Taux',[['nominal','Taux nominal','%',0.5,7,0.01],['assur','Assurance emprunteur (par an)','%',0,0.6,0.01]],'<div class="taeg"><span class="mute">TAEG (taux nominal + assurance)</span><strong id="taegv"></strong></div>').replace(/<\/fieldset>$/,'<div class="hint">Moyenne 2026 : 0,15 à 0,40 % du capital selon l\'âge (environ 0,10 % à 30 ans, 0,20 % à 40 ans, 0,40 % à 50 ans).</div></fieldset>')+
-    '<fieldset><legend>Apport</legend><div id="aplist"></div><button class="add" type="button" data-act="add">+ Ajouter une somme</button><div class="tot"><span>Apport total</span><span id="aptot"></span></div></fieldset>'+
-    fs('',[['notaire','Frais de notaire','%',0,10,0.1]])+
-    fs('Foyer (par mois)',[['rev_brut','Revenus nets avant impôts','€',0,10000,50],['endet_max',"Taux d'endettement max",'%',20,40,0.5]]);
+    fs('<i class="n">1</i>Mensualité',[['mens','Mensualité souhaitée (assurance comprise)','€',0,4000,10],['rev_brut','Revenus nets avant impôts (repère)','€',0,10000,50],['endet_max',"Limite d'endettement (repère)",'%',20,40,0.5]]).replace(/<\/fieldset>$/,'<div class="hint" id="endet"></div></fieldset>')+
+    '<fieldset><legend><i class="n">2</i>Apports</legend><div id="aplist"></div><button class="add" type="button" data-act="add">+ Ajouter une somme</button><div class="tot"><span>Apport total</span><span id="aptot"></span></div></fieldset>'+
+    fs('<i class="n">3</i>TAEG',[['duree','Durée','ans',10,30,1],['nominal','Taux nominal','%',0.5,7,0.01],['assur','Assurance emprunteur (par an)','%',0,0.6,0.01]],'<div class="taeg"><span class="mute">TAEG (taux nominal + assurance)</span><strong id="taegv"></strong></div>').replace(/<\/fieldset>$/,'<div class="hint">Assurance moyenne 2026 : 0,15 à 0,40 % du capital selon l\'âge.</div></fieldset>');
+  $('n_notaire').value=S.notaire;$('n_prix').value=S.prix;
   renderAp();
 }
 function renderAp(){
   $('aplist').innerHTML=S.ap.map((a,i)=>`<div class="ap"><input data-ap="l" data-i="${i}" value="${a.l.replace(/"/g,'&quot;')}" placeholder="Libellé" aria-label="Libellé"><input data-ap="v" data-i="${i}" type="number" step="1000" min="0" value="${a.v}" aria-label="Montant"><button type="button" data-act="del" data-i="${i}" aria-label="Supprimer">×</button></div>`).join('');
 }
-$('inputs').addEventListener('input',e=>{
+$('p1').addEventListener('input',e=>{
   const t=e.target;
   if(t.dataset.ap){const a=S.ap[t.dataset.i];t.dataset.ap==='l'?a.l=t.value:a.v=parseFloat(t.value)||0;return update()}
-  const id=t.id.slice(2),v=parseFloat(t.value);if(!id||isNaN(v))return;
+  const id=t.id.slice(2),v=parseFloat(t.value);if(!id||isNaN(v)||!(id in S))return;
   S[id]=v;const o=t.type==='range'?$('n_'+id):$('r_'+id);if(o)o.value=v;update();
 });
-$('inputs').addEventListener('click',e=>{
+$('p1').addEventListener('click',e=>{
   const a=e.target.dataset.act;if(!a)return;
+  if(a==='max'){S.mens=Math.floor(S.rev_brut*S.endet_max/100/10)*10;$('n_mens').value=$('r_mens').value=S.mens;return update()}
   a==='add'?S.ap.push({l:'Nouvelle somme',v:0}):S.ap.splice(+e.target.dataset.i,1);
   renderAp();update();
 });
@@ -136,21 +147,25 @@ $('reset').onclick=()=>{Object.assign(S,structuredClone(D));build();update()};
 
 function update(){
   S.apport=Math.max(0,S.ap.reduce((s,a)=>s+(+a.v||0),0));
-  const N=Math.max(1,S.duree)*12,nom=Math.max(0,S.nominal)/100,tg=taeg();
+  const nom=Math.max(0,S.nominal)/100,tg=taeg(),c=calc(nom,S.mens,S.apport,S.notaire);
+  const ass=c.L*S.assur/1200,cout=S.mens*NN()-c.need,endet=S.rev_brut?S.mens/S.rev_brut*100:0;
+  MENS=S.mens;ASSM=ass;CAPP=c.prix;
   $('taegv').textContent=pct(tg);$('aptot').textContent=eur(S.apport);
-  const need=Math.max(0,S.prix*(1+S.notaire/100)-S.apport),L=need*(1+G/100);
-  const ass=L*S.assur/1200,mens=L*pmtf(nom,N)+ass,cout=mens*N-need;
-  MENS=mens;ASSM=ass;const endet=S.rev_brut?mens/S.rev_brut*100:0;
-  const c=cap(nom,S.apport),diff=c.prix-S.prix,mr=maxRate();
+  $('endet').innerHTML=S.rev_brut?`Taux d'endettement : <b class="${endet<=S.endet_max?'ok':'ko'}">${pct(endet)}</b> (${endet<=S.endet_max?'sous':'au-dessus de'} la limite de ${S.endet_max} %) <button type="button" class="mini" data-act="max">Viser le maximum</button>`:'Renseigne tes revenus pour comparer ta mensualité à la limite d\'endettement.';
   $('cap').textContent=eur(c.prix);
-  $('verdict').innerHTML=!S.rev_brut?'Renseigne tes revenus, ton prix et ton apport, ou charge un fichier JSON, pour voir ta capacité d\'achat.':(diff>=0?`<span class="ok">Le prix visé (${eur(S.prix)}) passe</span>, marge de ${eur(diff)}.`:`<span class="ko">Le prix visé (${eur(S.prix)}) ne passe pas</span> : il manque ${eur(-diff)}.`)+
-    ` ${mr===null?'Même à 0,1 % de TAEG, ce prix est hors de portée.':mr>=15?'':`Ce prix reste finançable jusqu'à ${pct(mr)} de TAEG.`}`;
-  const bud=c.prix*(1+S.notaire/100);
-  $('bind').textContent=`Prix hors frais de notaire. Budget total mobilisé : ${eur(bud)} (prêt hors garantie ${eur(bud-S.apport)} + apport ${eur(S.apport)}), dont ${eur(c.prix*S.notaire/100)} de frais de notaire. Calculé à ${pct(tg)} de TAEG, avec un taux d'endettement de ${S.endet_max} %.`;
-  const K=[['Montant emprunté',eur(L),`dont garantie ${eur(L-need)}`],
-   ['Mensualité',eur(mens),`dont assurance ${eur(ass)}`],
-   [`Mensualité ${NM.B} / ${NM.M}`,`${eur(mens*SH.k/100)} / ${eur(mens*(1-SH.k/100))}`,`répartition ${SH.k} % / ${100-SH.k} %`],
-   ["Taux d'endettement",pct(endet),endet<=S.endet_max?`<span class="ok">Sous la limite de ${S.endet_max} %</span>`:`<span class="ko">Au-dessus de la limite de ${S.endet_max} %</span>`],
+  const diff=c.prix-S.prix,mr=S.prix>0?maxRate():15;
+  $('verdict').innerHTML=!S.mens?'Définis ta mensualité (étape 1), ou charge un fichier JSON, pour voir ta capacité d\'achat.':
+    S.prix>0?(diff>=0?`<span class="ok">Le prix visé (${eur(S.prix)}) passe</span>, marge de ${eur(diff)}.`:`<span class="ko">Le prix visé (${eur(S.prix)}) ne passe pas</span> : il manque ${eur(-diff)}.`)+
+      ` ${mr===null?'Même à 0,1 % de TAEG, ce prix est hors de portée.':mr>=15?'':`Il reste finançable jusqu'à ${pct(mr)} de TAEG.`}`:
+    `Avec ${eur(S.mens)} par mois à ${pct(tg)} de TAEG sur ${S.duree} ans et ${eur(S.apport)} d'apport.`;
+  $('eq').innerHTML=c.bud>0?`<span>Enveloppe globale</span><b>${eur(c.bud)}</b><span>− frais de notaire</span><b class="ko">${eur(c.notaire)}</b><span>=</span><b class="res">${eur(c.prix)}</b>`:'';
+  const src=[['Apport',c.apport,'#14b8a6'],['Emprunt (hors garantie)',c.need,'#60a5fa']],use=[['Prix du bien',c.prix,'#4ade80'],['Frais de notaire',c.notaire,'#f59e0b']];
+  const bars=a=>`<div class="bar2">${a.map(([l,v,k])=>v>0?`<i style="width:${v/c.bud*100}%;background:${k}" title="${l}"></i>`:'').join('')}</div><div class="lg">${a.map(([l,v,k])=>`<span><i style="background:${k}"></i>${l} <b>${eur(v)}</b> <span class="mute">${pct(v/c.bud*100)}</span></span>`).join('')}</div>`;
+  $('flow').innerHTML=c.bud>0?`<div class="fl"><b>Financement</b>${bars(src)}</div><div class="fl"><b>Utilisation</b>${bars(use)}</div><p class="mute" style="margin:6px 0 0;font-size:.8rem">Budget total ${eur(c.bud)}. L'emprunt réel est de ${eur(c.L)}, garantie de ${eur(c.garantie)} comprise.</p>`:'<p class="mute">Définis une mensualité ou des apports pour voir la répartition.</p>';
+  const K=[['Emprunt maximal',eur(c.L),`dont garantie ${eur(c.garantie)}`],
+   ['Mensualité',eur(S.mens),`dont assurance ${eur(ass)}`],
+   ['Frais de notaire',eur(c.notaire),`${pct(S.notaire)} du prix du bien`],
+   [`Mensualité ${NM.B} / ${NM.M}`,`${eur(S.mens*SH.k/100)} / ${eur(S.mens*(1-SH.k/100))}`,`répartition ${SH.k} % / ${100-SH.k} %`],
    ['Coût total du crédit',eur(cout),'intérêts + assurance + garantie']];
   $('kpis').innerHTML=K.map(([a,b,s])=>`<div class="kpi"><span>${a}</span><strong>${b}</strong><small class="mute">${s}</small></div>`).join('');
   draw(c.prix,tg);update2();
@@ -169,7 +184,7 @@ function draw(curCap,tg){
   for(let x=1;x<=7;x++)g+=`<text x="${X(x)}" y="${H-10}" text-anchor="middle">${x} %</text>`;
   const path=a=>'M'+xs.map((x,i)=>`${X(x).toFixed(1)},${Y(a[i]).toFixed(1)}`).join('L');
   g+=`<path d="${path(ys[0])}" fill="none" stroke="var(--alt)" stroke-dasharray="5 4" stroke-width="1.5"/><path d="${path(ys[2])}" fill="none" stroke="var(--alt)" stroke-dasharray="5 4" stroke-width="1.5"/>`;
-  g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(S.prix)}" y2="${Y(S.prix)}" stroke="var(--target)" stroke-dasharray="6 4"/>`;
+  if(S.prix>0)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(S.prix)}" y2="${Y(S.prix)}" stroke="var(--target)" stroke-dasharray="6 4"/>`;
   g+=`<path d="${path(ys[1])}" fill="none" stroke="var(--main)" stroke-width="3"/>`;
   if(tg>=1&&tg<=7)g+=`<line x1="${X(tg)}" x2="${X(tg)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--main)" stroke-opacity=".35"/><circle cx="${X(tg)}" cy="${Y(curCap)}" r="5.5" fill="var(--main)" stroke="var(--panel)" stroke-width="2"/>`;
   g+=`<line id="hv" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" stroke-opacity=".4" style="display:none"/><text x="${(m.l+W-m.r)/2}" y="${H-1}" text-anchor="middle" style="font-size:10px">TAEG</text>`;
@@ -239,7 +254,7 @@ function update2(){
   const sh=[SH.k/100,1-SH.k/100];
   $('credst').textContent=INC?'incluse dans le reste à vivre':'non incluse dans le reste à vivre';
   $('credm').textContent=eur(MENS);
-  $('credinfo').textContent=`dont assurance ${eur(ASSM)} · reprise de la simulation (bien à ${eur(S.prix)}, TAEG ${pct(taeg())})`;
+  $('credinfo').textContent=`dont assurance ${eur(ASSM)} · reprise de la simulation (capacité d'achat ${eur(CAPP)}, TAEG ${pct(taeg())})`;
   $('shk1').textContent=`${+SH.k.toFixed(1)} %`;$('shk2').textContent=`${+(100-SH.k).toFixed(1)} %`;
   $('cgrid').innerHTML=P.map((p,i)=>`<div><span class="mute">${p.n}</span><strong>${eur(MENS*sh[i])}</strong><small>${p.rev?pct(MENS*sh[i]/p.rev*100)+' de son salaire':'salaire non renseigné'}</small></div>`).join('')+`<div><span class="mute">Foyer</span><strong>${eur(MENS)}</strong><small>${rev?pct(MENS/rev*100)+' des revenus nets':'revenus non renseignés'}</small></div>`;
   $('pre').textContent=`Reste à vivre du foyer avant crédit : ${eur(tot+cred)}.`;
@@ -249,7 +264,7 @@ function update2(){
 const isNum=v=>typeof v==='number'&&isFinite(v);
 const CAT={log:'logement_energie',fam:'famille',trans:'transport',vie:'alimentation_loisirs',abo:'abonnements_divers'};
 const OW={B:'personne_1',M:'personne_2',C:'commun'},OWr=Object.fromEntries(Object.entries(OW).map(([a,b])=>[b,a]));
-const CK={prix:'prix_du_bien',duree:'duree_ans',nominal:'taux_nominal_pct',assur:'assurance_emprunteur_pct_par_an',notaire:'frais_notaire_pct',rev_brut:'revenus_nets_avant_impots_mensuels',endet_max:'taux_endettement_max_pct'};
+const CK={mens:'mensualite_souhaitee',nominal:'taux_nominal_pct',assur:'assurance_emprunteur_pct_par_an',duree:'duree_ans',notaire:'frais_notaire_pct',prix:'prix_vise',rev_brut:'revenus_nets_avant_impots_mensuels',endet_max:'taux_endettement_max_pct'};
 const pc=v=>Math.min(100,Math.max(0,v));
 function toJSON(){ // état -> fichier : un objet par onglet
   const line=a=>({libelle:a.l,montant:a.v,attribue_a:OW[a.o]});
@@ -263,7 +278,8 @@ function toJSON(){ // état -> fichier : un objet par onglet
 function applyData(d){ // fichier -> état, en ignorant tout ce qui est invalide
   const c=d&&d.simulation_credit,r=d&&d.reste_a_vivre;
   if(!c&&!r)throw new Error('format');
-  if(c){for(const [k,n] of Object.entries(CK))if(isNum(c[n]))S[k]=c[n];
+  if(c){for(const [k,n] of Object.entries(CK)){const v=c[n]??(k==='prix'?c.prix_du_bien:undefined);if(isNum(v))S[k]=v}
+    if(!isNum(c.mensualite_souhaitee)&&isNum(c.revenus_nets_avant_impots_mensuels)&&isNum(c.taux_endettement_max_pct))S.mens=Math.round(S.rev_brut*S.endet_max/100); // anciens fichiers
     if(Array.isArray(c.apport))S.ap=c.apport.map(a=>({l:String(a?.libelle??''),v:isNum(a?.montant)?a.montant:0}));}
   if(r){
     const p=r.personnes||{};
